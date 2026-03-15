@@ -4,7 +4,6 @@ import 'package:barbu_compagnon/l10n/app_localizations.dart';
 
 import '../models/game_session.dart';
 import '../models/type_of_game.dart';
-import '../models/contract_labels_helper.dart';
 import 'game_result_details_screen.dart';
 import 'results_table_screen.dart';
 import 'pick_contract_screen.dart';
@@ -104,14 +103,12 @@ class _GameResultScreenState extends State<GameResultScreen> {
     List<int> balancedScores = List<int>.from(widget.contractScores);
     if (widget.session.isShortGame && widget.session.customContracts.isNotEmpty) {
       final contractType = _getContractType();
-      if (contractType != null) {
-        for (int i = 0; i < balancedScores.length; i++) {
+      for (int i = 0; i < balancedScores.length; i++) {
           balancedScores[i] = TypeOfGame.applyBalancingCoefficient(
             balancedScores[i], 
             contractType, 
             widget.session.balancingCoefficient
           );
-        }
       }
     }
     
@@ -188,16 +185,11 @@ class _GameResultScreenState extends State<GameResultScreen> {
 
   Future<void> _handleContinue() async {
     Haptic.heavy(context);
-    print('DEBUG: _handleContinue called, _resultSaved: $_resultSaved');
-    
     // Save result only when continuing and not already saved
     if (!_resultSaved) {
       final contractType = _getContractType();
-      print('DEBUG: Saving contract $contractType');
       widget.session.addPlayedContract(contractType, widget.contractName, _finalScores, widget.doubles);
       _resultSaved = true;
-    } else {
-      print('DEBUG: Contract already saved, skipping');
     }
     
     if (widget.session.isGameOver) {
@@ -216,9 +208,7 @@ class _GameResultScreenState extends State<GameResultScreen> {
     final nextDeclarer = widget.session.currentDeclarer;
     final availableContracts = widget.session.getAvailableContractsForDeclarer(nextDeclarer);
     
-    print('DEBUG: Navigating to next contract picker with session having ${widget.session.playedContracts.length} contracts');
-    
-    Navigator.push(
+    Navigator.pushAndRemoveUntil(
       context,
       slideFadeRoute(PickContractScreen(
           declarerName: nextDeclarer,
@@ -226,6 +216,7 @@ class _GameResultScreenState extends State<GameResultScreen> {
           playerNames: widget.playerNames,
           session: widget.session,
       )),
+      (route) => route.isFirst,
     );
   }
 

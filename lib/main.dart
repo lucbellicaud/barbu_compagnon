@@ -1,17 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:provider/provider.dart';
 import 'package:barbu_compagnon/l10n/app_localizations.dart';
-import 'models/barbu_model.dart';
 import 'screens/home_screen.dart';
 
 void main() {
-  runApp(
-    ChangeNotifierProvider(
-      create: (_) => BarbuModel(),
-      child: const BarbuApp(),
-    ),
-  );
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(const BarbuApp());
 }
 
 class BarbuApp extends StatelessWidget {
@@ -22,6 +16,7 @@ class BarbuApp extends StatelessWidget {
     return MaterialApp(
       title: 'Barbu Compagnon',
       theme: ThemeData(primarySwatch: Colors.blue),
+      debugShowCheckedModeBanner: false,
       localizationsDelegates: const [
         AppLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,

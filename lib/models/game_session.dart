@@ -35,9 +35,6 @@ class GameSession extends ChangeNotifier {
   void addPlayedContract(ContractType contractType, String contractName, List<int> scores, List<List<int>> doublesMatrix) {
     final declarer = playerNames[currentDeclarerIndex];
     
-    print('DEBUG: Adding contract $contractType for $declarer');
-    print('DEBUG: playedContracts before add: ${playedContracts.map((c) => '${c.declarerName}-${c.contractType}').toList()}');
-    
     // Remove any existing contract with same type and declarer to ensure uniqueness
     playedContracts.removeWhere((contract) => 
       contract.contractType == contractType && contract.declarerName == declarer);
@@ -51,24 +48,17 @@ class GameSession extends ChangeNotifier {
       doublesMatrix: doublesMatrix.map((row) => List<int>.from(row)).toList(),
     ));
     
-    print('DEBUG: playedContracts after add: ${playedContracts.map((c) => '${c.declarerName}-${c.contractType}').toList()}');
-    
     saveSession(this);
     notifyListeners();
   }
 
   /// Returns the list of contracts not yet declared by the current declarer
   List<ContractType> getAvailableContractsForDeclarer(String declarer) {
-    print('DEBUG: Getting available contracts for $declarer');
-    print('DEBUG: All played contracts: ${playedContracts.map((c) => '${c.declarerName}-${c.contractType}').toList()}');
-    
     // Get contracts actually played by this declarer
     final playedByDeclarer = playedContracts
         .where((contract) => contract.declarerName == declarer)
         .map((contract) => contract.contractType)
         .toSet();
-    
-    print('DEBUG: Contracts played by $declarer: $playedByDeclarer');
     
     List<ContractType> availableContracts;
     
@@ -80,10 +70,7 @@ class GameSession extends ChangeNotifier {
       availableContracts = TypeOfGame.contracts;
     }
     
-    final result = availableContracts.where((c) => !playedByDeclarer.contains(c)).toList();
-    print('DEBUG: Available contracts for $declarer: $result');
-    
-    return result;
+    return availableContracts.where((c) => !playedByDeclarer.contains(c)).toList();
   }
 
   /// Advances to the next declarer according to the orderType
@@ -168,11 +155,9 @@ class GameSession extends ChangeNotifier {
     );
     session.currentDeclarerIndex = json['currentDeclarerIndex'] as int;
     final pc = json['playedContracts'] as List? ?? [];
-    print('DEBUG: Loading ${pc.length} played contracts from JSON');
     for (final contractJson in pc) {
       session.playedContracts.add(PlayedContract.fromJson(contractJson));
     }
-    print('DEBUG: Loaded playedContracts: ${session.playedContracts.map((c) => '${c.declarerName}-${c.contractType}').toList()}');
     return session;
   }
 }

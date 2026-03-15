@@ -199,5 +199,6 @@
   "currentLeader": "Leading: {name} ({score})",
   "@currentLeader": { "placeholders": { "name": { "type": "String" }, "score": { "type": "int" } } },
   "contractsPlayed": "{played}/{total} contracts",
-  "@contractsPlayed": { "placeholders": { "played": { "type": "int" }, "total": { "type": "int" } } }
+  "@contractsPlayed": { "placeholders": { "played": { "type": "int" }, "total": { "type": "int" } } },
+  "duplicateNames": "Player names must be unique."
 }

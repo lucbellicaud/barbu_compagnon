@@ -32,16 +32,12 @@ class _ResultsTableScreenState extends State<ResultsTableScreen> {
 
   @override
   Widget build(BuildContext context) {
-    print('DEBUG: ResultsTableScreen - playedContracts: ${widget.playedContracts.map((c) => '${c.declarerName}-${c.contractType}').toList()}');
-    
     // Group contracts by declarer
     Map<String, List<PlayedContract>> contractsByDeclarer = {};
     for (final contract in widget.playedContracts) {
       contractsByDeclarer.putIfAbsent(contract.declarerName, () => []).add(contract);
     }
     
-    print('DEBUG: Contracts by declarer: ${contractsByDeclarer.map((k, v) => MapEntry(k, v.map((c) => c.contractType).toList()))}');
-
     // Calculate subtotals and grand totals
     Map<String, List<int>> subtotals = {};
     List<int> grandTotal = List.filled(widget.playerNames.length, 0);
@@ -91,7 +87,7 @@ class _ResultsTableScreenState extends State<ResultsTableScreen> {
                             contract.contractType == widget.highlightContract!.contractType &&
                             contract.declarerName == widget.highlightContract!.declarerName;
                         return Container(
-                          color: isHighlighted ? Colors.amber.withOpacity(0.25) : null,
+                          color: isHighlighted ? Colors.amber.withValues(alpha: 0.25) : null,
                           padding: const EdgeInsets.symmetric(vertical: 2.0, horizontal: 4.0),
                           child: Row(
                             children: [

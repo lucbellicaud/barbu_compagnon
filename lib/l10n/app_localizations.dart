@@ -1051,6 +1051,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{played}/{total} contracts'**
   String contractsPlayed(int played, int total);
+
+  /// No description provided for @duplicateNames.
+  ///
+  /// In en, this message translates to:
+  /// **'Player names must be unique.'**
+  String get duplicateNames;
 }
 
 class _AppLocalizationsDelegate

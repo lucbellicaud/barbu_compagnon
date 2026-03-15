@@ -26,9 +26,6 @@ class PickContractScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
     
-    print('DEBUG: PickContractScreen - session has ${session.playedContracts.length} played contracts');
-    print('DEBUG: PickContractScreen - available contracts: $availableContracts');
-    
     return PopScope(
       canPop: session.playedContracts.isEmpty, // Allow normal back if contracts played
       onPopInvokedWithResult: (didPop, _) async {
@@ -107,7 +104,6 @@ class PickContractScreen extends StatelessWidget {
                     ),
                     onTap: () {
                       Haptic.medium(context);
-                      print('DEBUG: User selected contract: $contract');
                       final declarerIdx = playerNames.indexOf(declarerName);
                       final isPositive = TypeOfGame.rules[contract]?.isPositive ?? false;
                       Navigator.push(context, slideFadeRoute(BiddingPhaseScreen(
@@ -120,7 +116,7 @@ class PickContractScreen extends StatelessWidget {
                     },
                   ),
                 );
-              }).toList(),
+              }),
             ],
           ),
         ),

@@ -70,26 +70,40 @@ class _DominoResultScreenV2State extends State<DominoResultScreenV2> {
           children: [
             Text(l.assignPlaces, style: const TextStyle(fontSize: 18)),
             const SizedBox(height: 24),
-            ...List.generate(widget.playerNames.length, (place) => Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                SizedBox(width: 32, child: Text('${place + 1}', style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold))),
-                ...List.generate(widget.playerNames.length, (playerIdx) {
-                  final isSelected = order[place] == playerIdx;
-                  final isAlreadyAssigned = order.contains(playerIdx) && !isSelected;
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 4.0),
-                    child: ElevatedButton(
-                      onPressed: isAlreadyAssigned ? null : () {
-                        Haptic.selection(context);
-                        setState(() => order[place] = playerIdx);
-                      },
-                      style: ElevatedButton.styleFrom(backgroundColor: isSelected ? Colors.blue : null),
-                      child: Text(widget.playerNames[playerIdx]),
-                    ),
-                  );
-                }),
-              ],
+            ...List.generate(widget.playerNames.length, (place) => Padding(
+              padding: const EdgeInsets.symmetric(vertical: 4.0),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  SizedBox(width: 32, child: Text('${place + 1}', style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold))),
+                  ...List.generate(widget.playerNames.length, (playerIdx) {
+                    final isSelected = order[place] == playerIdx;
+                    final isAlreadyAssigned = order.contains(playerIdx) && !isSelected;
+                    return Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 2.0),
+                      child: SizedBox(
+                        width: 70,
+                        child: ElevatedButton(
+                          onPressed: isAlreadyAssigned ? null : () {
+                            Haptic.selection(context);
+                            setState(() => order[place] = playerIdx);
+                          },
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: isSelected ? Colors.blue : null,
+                            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+                          ),
+                          child: Text(
+                            widget.playerNames[playerIdx],
+                            style: const TextStyle(fontSize: 12),
+                            overflow: TextOverflow.ellipsis,
+                            maxLines: 1,
+                          ),
+                        ),
+                      ),
+                    );
+                  }),
+                ],
+              ),
             )),
             if (error != null) ...[
               const SizedBox(height: 16),

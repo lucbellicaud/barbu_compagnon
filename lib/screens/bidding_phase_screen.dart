@@ -53,7 +53,6 @@ class _BiddingPhaseScreenState extends State<BiddingPhaseScreen> {
   @override
   void initState() {
     super.initState();
-    print('DEBUG: BiddingPhaseScreen - contractType: ${widget.contractType}');
     currentPlayerIndex = (widget.declarerIndex + 1) % widget.playerNames.length;
     final n = widget.playerNames.length;
     doublesMatrix = List.generate(n, (_) => List.filled(n, 0));

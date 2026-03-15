@@ -99,6 +99,10 @@ class _PlayerNamesScreenState extends State<PlayerNamesScreen> {
                   southController.text.trim(),
                   westController.text.trim(),
                 ];
+                if (playerNames.length != playerNames.toSet().length) {
+                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.duplicateNames)));
+                  return;
+                }
                 Navigator.push(context, slideFadeRoute(GameOrderScreen(playerNames: playerNames)));
               },
               child: Text(l.continueLabel),

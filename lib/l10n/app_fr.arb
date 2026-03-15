@@ -184,5 +184,6 @@
   "west": "Ouest",
   "progressLabel": "{played} / {total} contrats joués",
   "currentLeader": "En tête : {name} ({score})",
-  "contractsPlayed": "{played}/{total} contrats"
+  "contractsPlayed": "{played}/{total} contrats",
+  "duplicateNames": "Les noms des joueurs doivent être différents."
 }

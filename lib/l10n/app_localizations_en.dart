@@ -558,4 +558,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String contractsPlayed(int played, int total) {
     return '$played/$total contracts';
   }
+
+  @override
+  String get duplicateNames => 'Player names must be unique.';
 }

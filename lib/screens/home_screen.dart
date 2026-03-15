@@ -282,13 +282,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     OutlinedButton(onPressed: _newGame, child: Text(l.newGame)),
                   ] else
                     ElevatedButton(onPressed: _newGame, child: Text(l.startNewGame)),
-                  if (kDebugMode) ...[
-                    const SizedBox(height: 24),
-                    TextButton(
-                      onPressed: _launchDebugGame,
-                      child: const Text('🐛 Debug: dernier contrat', style: TextStyle(color: Colors.red)),
-                    ),
-                  ],
+
                 ],
               ),
             ),

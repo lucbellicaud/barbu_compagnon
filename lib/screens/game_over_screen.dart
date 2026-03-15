@@ -96,7 +96,7 @@ class _GameOverScreenState extends State<GameOverScreen> with SingleTickerProvid
               width: 70,
               height: targetHeight * _podiumAnim.value,
               decoration: BoxDecoration(
-                color: color.withOpacity(0.3),
+                color: color.withValues(alpha: 0.3),
                 border: Border.all(color: color, width: 2),
                 borderRadius: const BorderRadius.vertical(top: Radius.circular(8)),
               ),
