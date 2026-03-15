@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="heart icon">
+  <!-- Minimal heart icon on rounded square background -->
+  <rect width="1024" height="1024" rx="180" ry="180" fill="#ffefef" />
+
+  <g transform="translate(0,30)">
+    <!-- centered simple heart -->
+    <path d="M512 760
+             C420 700 360 640 360 560
+             C360 496 420 452 484 476
+             C512 488 540 488 568 476
+             C632 452 692 496 692 560
+             C692 640 632 700 540 760
+             C528 772 496 772 512 760 Z"
+          fill="#e63946" />
+  </g>
+</svg>
