@@ -2,8 +2,14 @@
 
 ## Description courte (80 caractères max)
 
+**Français :**
 ```
 Gérez vos parties de Barbu sans prise de tête : scores, enchères et classements automatiques.
+```
+
+**Anglais :**
+```
+Manage your Barbu card games effortlessly: automatic scoring, bidding and rankings.
 ```
 
 ## Description longue - Français
